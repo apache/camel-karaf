@@ -353,6 +353,13 @@ Features:
 
 Tests:
 - `*Test.java` (JUnit 5); OSGi integration tests use Pax Exam under `tests/`.
+- Per-feature integration tests live in `tests/features/camel-<feature>` and
+  are built on `tests/camel-integration-test`. To add one for a feature that
+  has none, follow
+  [`.claude/skills/camel-karaf-feature-itest/SKILL.md`](.claude/skills/camel-karaf-feature-itest/SKILL.md)
+  (naming conventions, templates, how to run and debug it).
+  `.claude/skills/camel-karaf-feature-itest/list-untested-features.sh` lists
+  the features that still have no test.
 
 ## Commits
 
