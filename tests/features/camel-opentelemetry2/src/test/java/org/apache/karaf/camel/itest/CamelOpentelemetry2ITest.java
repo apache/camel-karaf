@@ -42,10 +42,6 @@ public class CamelOpentelemetry2ITest extends AbstractCamelSingleFeatureResultMo
     @Test
     public void testResultMock() throws Exception {
         assertMockEndpointsSatisfied();
-    }
-
-    @Test
-    public void testCustomSpanIsExported() {
         await().atMost(20, TimeUnit.SECONDS).untilAsserted(() -> {
             assertTrue("custom span not exported",
                     CamelOpentelemetry2RouteSupplier.exportedSpanNames()
