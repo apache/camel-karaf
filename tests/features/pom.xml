@@ -106,6 +106,7 @@
         <module>camel-netty-http</module>
         <module>camel-mail</module>
         <module>camel-olingo2</module>
+        <module>camel-opentelemetry2</module>
         <module>camel-paho-mqtt5</module>
         <module>camel-quartz</module>
         <module>camel-saxon</module>
