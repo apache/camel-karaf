@@ -44,6 +44,7 @@ import org.ops4j.pax.exam.spi.reactors.PerClass;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 
@@ -82,6 +83,12 @@ public class CamelCxfITest extends AbstractCamelSingleFeatureRouteITest {
     @Test
     public void testCxfRsBlueprint() throws Exception {
         testGetCustomerOnlyHeadersInBlueprint();
+    }
+
+    @Test
+    public void testHttpWhiteboardNotInstalled() {
+        assertNull("The camel-cxf feature must not install the Pax Web whiteboard extender",
+                findBundleByName("org.ops4j.pax.web.pax-web-extender-whiteboard"));
     }
 
     private String getPortPathRs() {
