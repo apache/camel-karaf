@@ -2,6 +2,24 @@
 name: camel-karaf-feature-itest
 description: Create a Pax Exam integration test under tests/features for a Camel Karaf feature (camel-<component>) that has none yet, following the shared camel-integration-test framework. Use when asked to add, write or scaffold an integration test / itest for a Camel component, dataformat or language feature, to find which features lack tests, or to check that a feature installs and works in Karaf.
 ---
+<!--
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
+-->
 
 # Add a feature integration test (tests/features)
 
@@ -44,7 +62,7 @@ Pick the **first** row that fits. Most tests (about 65 of 75) are rows 1–3.
 | 3 | Consumer only / scheduler (timer, cron, quartz) | `producerEnabled() = false`; `consumerRoute()` | none |
 | 4 | Needs an in-JVM server or a free port (ftp, mina, netty) | as 2 | custom `ExternalResource`, `AvailablePortProvider` |
 | 5 | Mainly used from Blueprint, or needs beans you can only wire in XML | **no supplier**; `OSGI-INF/blueprint/route.xml` | `isBlueprintTest = true` |
-| 6 | Several scenarios for the same feature | several suppliers + ITests filtered with `camelRouteSuppliers`, or one `AbstractCamelRouteWithBundleITest` with nested route tests | see reference.md §6 |
+| 6 | Several scenarios for the same feature | several suppliers + ITests filtered with `camelRouteSuppliers`, or one `AbstractCamelRouteWithBundleITest` with nested route tests | see reference.md §7 |
 
 Rows 1–3 and 5 are about 20 lines of Java each. If yours grows much bigger,
 check that you are not testing Camel itself. The goal is: **does the feature

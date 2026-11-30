@@ -26,6 +26,7 @@
 #   --tested   print the tested features instead of the untested ones
 
 set -euo pipefail
+export LC_ALL=C
 
 ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 FEATURES_XML="$ROOT/features/src/main/feature/camel-features.xml"
