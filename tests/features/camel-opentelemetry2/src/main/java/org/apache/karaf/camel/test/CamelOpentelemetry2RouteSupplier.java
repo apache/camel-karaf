@@ -68,7 +68,9 @@ public class CamelOpentelemetry2RouteSupplier extends AbstractCamelSingleFeature
         }
     };
 
+    private OpenTelemetrySdk sdk;
     private Tracer otelTracer;
+    private OpenTelemetryTracer tracer;
 
     /**
      * Names of the spans exported so far. Only JDK types are exposed so the test probe bundle
@@ -94,7 +96,7 @@ public class CamelOpentelemetry2RouteSupplier extends AbstractCamelSingleFeature
                 .addSpanProcessor(SimpleSpanProcessor.create(IN_MEMORY_EXPORTER))
                 .build();
         ContextPropagators propagators = ContextPropagators.create(W3CTraceContextPropagator.getInstance());
-        OpenTelemetrySdk sdk = OpenTelemetrySdk.builder()
+        sdk = OpenTelemetrySdk.builder()
                 .setTracerProvider(provider)
                 .setPropagators(propagators)
                 .build();
@@ -104,8 +106,25 @@ public class CamelOpentelemetry2RouteSupplier extends AbstractCamelSingleFeature
         camelContext.getRegistry().bind("otelTracer", otelTracer);
         camelContext.getRegistry().bind("otelPropagators", propagators);
 
-        OpenTelemetryTracer tracer = new OpenTelemetryTracer();
+        tracer = new OpenTelemetryTracer();
         tracer.init(camelContext);
+    }
+
+    @Override
+    public void cleanUp(CamelContext camelContext) {
+        if (tracer != null) {
+            try {
+                camelContext.removeService(tracer);
+            } catch (Exception e) {
+                // ignore cleanup failure
+            }
+            tracer = null;
+        }
+        if (sdk != null) {
+            sdk.close();
+            sdk = null;
+        }
+        otelTracer = null;
     }
 
     @Override
