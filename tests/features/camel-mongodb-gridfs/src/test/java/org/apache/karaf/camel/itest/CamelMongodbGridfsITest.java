@@ -52,7 +52,7 @@ public class CamelMongodbGridfsITest extends AbstractCamelSingleFeatureResultMoc
 
     public static final class ExternalResourceProviders {
         public static GenericContainerResource<MongoContainer> createMongoContainer() {
-            MongoContainer container = new MongoContainer("mongo:7.0.14");
+            MongoContainer container = new MongoContainer("mongo:8.3.17");
             return new GenericContainerResource<>(container, resource ->
                     resource.setProperty("mongo.connection",
                             "mongodb://127.0.0.1:%d".formatted(container.getMappedPort(MONGO_PORT))));
