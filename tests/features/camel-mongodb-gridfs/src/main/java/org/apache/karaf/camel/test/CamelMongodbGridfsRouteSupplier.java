@@ -52,7 +52,7 @@ public class CamelMongodbGridfsRouteSupplier extends AbstractCamelSingleFeatureR
 
     @Override
     protected Function<RouteBuilder, RouteDefinition> consumerRoute() {
-        return builder -> builder.from(URI + "&delay=500")
+        return builder -> builder.from(URI + "&delay=500&queryStrategy=FileAttribute")
                 .convertBodyTo(String.class);
     }
 
