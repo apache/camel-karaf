@@ -49,6 +49,20 @@ And so on, for example if you use the sql, and http components:
 karaf@root> feature:install camel-sql camel-http
 ----
 
+[NOTE]
+====
+The `camel-cxf` feature no longer installs `http-whiteboard`. If other bundles
+relied on it to get the OSGi HTTP service, install `http-whiteboard` explicitly:
+
+[source,sh]
+----
+karaf@root> feature:install http-whiteboard
+----
+
+CXF consumers need an HTTP transport, for example the one provided by the
+`camel-cxf-jetty` feature.
+====
+
 == Camel Karaf commands
 
 When you install the camel feature, new Camel Karaf commands become available
