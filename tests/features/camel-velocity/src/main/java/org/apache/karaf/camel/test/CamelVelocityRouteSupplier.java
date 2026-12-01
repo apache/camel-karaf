@@ -25,7 +25,7 @@ import org.osgi.service.component.annotations.Component;
 import static org.apache.camel.builder.Builder.constant;
 
 @Component(
-        name = "karaf-camel-saxon-test",
+        name = "karaf-camel-velocity-test",
         immediate = true,
         service = CamelRouteSupplier.class
 )
