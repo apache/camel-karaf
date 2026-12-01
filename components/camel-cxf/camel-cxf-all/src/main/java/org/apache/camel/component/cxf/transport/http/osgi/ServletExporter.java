@@ -103,7 +103,9 @@ class ServletExporter implements ManagedService {
                 getProp(properties, CXF_SERVLET_PREFIX + "use-x-forwarded-headers", "false"));
 
         try {
-            LOG.log(Level.INFO, "Registering CXF servlet on " + context + " via Servlet Whiteboard");
+            LOG.log(Level.INFO, "Registering CXF servlet on " + context
+                    + " as a Servlet Whiteboard service, it is only served if a Servlet Whiteboard implementation"
+                    + " supporting jakarta.servlet is installed");
             servletServiceRegistration = bundleContext.registerService(Servlet.class, servlet, whiteboardProps);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Error registering CXF OSGi servlet " + e.getMessage(), e);
