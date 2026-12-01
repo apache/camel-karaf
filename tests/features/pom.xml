@@ -105,6 +105,7 @@
         <module>camel-leveldb</module>
         <module>camel-netty-http</module>
         <module>camel-mail</module>
+        <module>camel-mongodb-gridfs</module>
         <module>camel-olingo2</module>
         <module>camel-opentelemetry2</module>
         <module>camel-paho-mqtt5</module>
