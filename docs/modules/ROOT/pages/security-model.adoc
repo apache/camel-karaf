@@ -198,8 +198,8 @@ data-plane:
   Camel core
 
 | Karaf shell commands (`shell/`, `platforms/commands`)
-| `camel:context-list/-start/-stop/-suspend/-resume`, `camel:route-*`,
-  `camel:endpoint-list/-stats`, `camel:rest-*`
+| `camel:context-list/-start/-stop/-suspend/-resume`, `+camel:route-*+`,
+  `camel:endpoint-list/-stats`, `+camel:rest-*+`
 | Yes — enumerates `CamelContext` OSGi services; mutates context/route
   lifecycle
 | *Yes, as a management surface* — analogous to camel-management / JMX in core
@@ -217,7 +217,7 @@ data-plane:
   boundary)
 
 | Samples / scaffolding (`tests/examples`, `archetypes/`)
-| `camel-archetype-blueprint`, `tests/examples/*`
+| `camel-archetype-blueprint`, `+tests/examples/*+`
 | n/a
 | *No* — shipped but unsupported, see <<out-of-scope>>
 |===
