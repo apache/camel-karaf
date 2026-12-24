@@ -29,7 +29,7 @@
 
     <groupId>org.apache.camel.karaf</groupId>
     <artifactId>camel-karaf</artifactId>
-    <version>4.18.5-SNAPSHOT</version>
+    <version>4.18.6-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Apache Camel :: Karaf</name>
@@ -90,7 +90,7 @@
         <javaVersion>17</javaVersion>
         <project.build.outputTimestamp>1788967174</project.build.outputTimestamp>
 
-        <camel-version>4.18.4</camel-version>
+        <camel-version>4.18.6</camel-version>
 
         <!-- START: Maven Properties defining the version of 3rd party libraries used in Camel -->
         <activemq-version>5.19.5</activemq-version>
@@ -107,7 +107,6 @@
         <asm-version>9.9.1</asm-version>
         <asn1bean-version>1.14.0</asn1bean-version>
         <assertj-version>3.27.7</assertj-version>
-        <async-http-client-version>3.0.3</async-http-client-version>
         <asterisk-java-version>3.41.0</asterisk-java-version>
         <atlassian-fugue-version>6.1.2</atlassian-fugue-version>
         <atmosphere-version>3.1.0</atmosphere-version>
@@ -120,7 +119,7 @@
         <azure-sdk-bom-version>1.3.3</azure-sdk-bom-version>
         <azure-storage-blob-changefeed-version>12.0.0-beta.34</azure-storage-blob-changefeed-version>
         <beanio-version>3.2.1</beanio-version>
-        <bouncycastle-version>1.83</bouncycastle-version>
+        <bouncycastle-version>1.85</bouncycastle-version>
         <box-java-sdk-version>4.16.3</box-java-sdk-version>
         <braintree-gateway-version>3.48.0</braintree-gateway-version>
         <bytebuddy-version>1.18.4</bytebuddy-version>
@@ -179,14 +178,12 @@
         <derby-version>10.16.1.1</derby-version>
         <dhis2-version>3.0.2</dhis2-version>
         <digitalocean-api-client-version>2.17</digitalocean-api-client-version>
+        <directory-api-version>2.1.8</directory-api-version>
         <directory-watcher-version>0.19.1</directory-watcher-version>
         <disruptor-version>3.4.4</disruptor-version>
         <dnsjava-version>3.6.4</dnsjava-version>
         <djl-version>0.36.0</djl-version>
-        <docling-core-version>0.4.4</docling-core-version>
         <docling-java-version>0.4.4</docling-java-version>
-        <docling-serve-api-version>0.4.4</docling-serve-api-version>
-        <docling-serve-client-version>0.4.4</docling-serve-client-version>
         <docker-java-version>3.7.0</docker-java-version>
         <dropbox-version>7.0.0</dropbox-version>
         <eddsa-version>0.3.0</eddsa-version>
@@ -257,7 +254,7 @@
         <grpc-java-jwt-version>4.5.0</grpc-java-jwt-version>
         <grpc-netty-tcnative-boringssl-static-version>2.0.59.Final</grpc-netty-tcnative-boringssl-static-version>
         <gson-version>2.13.2</gson-version>
-        <guava-version>33.5.0-jre</guava-version>
+        <guava-version>33.7.2-jre</guava-version>
         <guice3-version>3.0</guice3-version>
         <h2-version>2.4.240</h2-version>
         <hadoop3-version>3.4.2</hadoop3-version>
@@ -334,7 +331,7 @@
         <jcip-annotations-version>1.0-1</jcip-annotations-version>
         <jcr-version>2.0</jcr-version>
         <jedis-client-version>7.2.1</jedis-client-version>
-        <jetty-version>12.1.6</jetty-version>
+        <jetty-version>12.1.14</jetty-version>
         <jetty-for-solr-version>10.0.20</jetty-for-solr-version>
         <jetty-plugin-version>${jetty-version}</jetty-plugin-version>
         <jetty-runner-groupId>org.eclipse.jetty</jetty-runner-groupId>
@@ -365,9 +362,8 @@
         <json-patch-version>1.13</json-patch-version>
         <json-smart-version>2.6.0</json-smart-version>
         <jsonata-version>0.9.9</jsonata-version>
-        <jspecify-version>1.0.0</jspecify-version>
         <json-unit-version>5.1.0</json-unit-version>
-        <jsoup-version>1.22.1</jsoup-version>
+        <jsoup-version>1.23.1</jsoup-version>
         <jt400-version>21.0.6</jt400-version>
         <jte-version>3.2.3</jte-version>
         <junit-toolbox-version>2.4</junit-toolbox-version>
@@ -384,9 +380,7 @@
         <kudu-version>1.18.1</kudu-version>
         <langchain4j-version>1.11.0</langchain4j-version>
         <langchain4j-beta-version>1.11.0-beta19</langchain4j-beta-version>
-        <langchain4j-community-dashscope-version>1.11.0-beta19</langchain4j-community-dashscope-version>
         <langchain4j-community-version>1.11.0-beta19</langchain4j-community-version>
-        <langchain4j-hugging-face-version>1.11.0-beta19</langchain4j-hugging-face-version>
         <leveldbjni-version>1.8</leveldbjni-version>
         <leveldb-api-version>0.12</leveldb-api-version>
         <leveldb-version>0.12</leveldb-version>
@@ -420,15 +414,10 @@
         <mybatis-version>3.5.19</mybatis-version>
         <narayana-version>5.13.1.Final</narayana-version>
         <neoscada-version>0.4.0</neoscada-version>
-        <microprofile-fault-tolerance-version>4.1.2</microprofile-fault-tolerance-version>
-        <neo4j-bolt-version>6.0.2</neo4j-bolt-version>
         <neo4j-version>6.0.2</neo4j-version>
         <netty-version>4.2.12.Final</netty-version>
         <netty-reactive-streams-version>2.0.5</netty-reactive-streams-version>
         <networknt-json-schema-validator-version>1.5.9</networknt-json-schema-validator-version>
-        <nimbusds-content-type-version>2.3</nimbusds-content-type-version>
-        <nimbusds-lang-tag-version>1.7</nimbusds-lang-tag-version>
-        <nimbusds-oauth2-oidc-sdk-version>11.23</nimbusds-oauth2-oidc-sdk-version>
         <nimbus-jose-jwt>10.7</nimbus-jose-jwt>
         <nitrite-version>3.4.4</nitrite-version>
         <olingo2-version>2.0.13</olingo2-version>
@@ -479,8 +468,7 @@
         <quartz-version>2.5.2</quartz-version>
         <quickfixj-version>2.3.2</quickfixj-version>
         <reactive-streams-version>1.0.4</reactive-streams-version>
-        <reactor-version>3.8.3</reactor-version>
-        <reactor-netty-incubator-quic-version>0.1.20</reactor-netty-incubator-quic-version>
+        <reactor-version>3.8.7</reactor-version>
         <reactor-netty-version>1.3.3</reactor-netty-version>
         <redisson-version>3.52.0</redisson-version>
         <resilience4j-version>2.3.0</resilience4j-version>
@@ -505,7 +493,6 @@
         <smooks-version>2.2.1</smooks-version>
         <snakeyaml-version>2.5</snakeyaml-version>
         <snakeyaml-engine-version>3.0.1</snakeyaml-engine-version>
-        <snakeyaml-engine-kubernetes-version>2.10</snakeyaml-engine-kubernetes-version>
         <snmp4j-version>3.9.7</snmp4j-version>
         <solr-version>9.10.1</solr-version>
         <solr-zookeeper-version>3.9.5</solr-zookeeper-version>
@@ -525,7 +512,7 @@
         <squareup-okhttp-version>3.14.9</squareup-okhttp-version>
         <squareup-okhttp5-version>5.3.2</squareup-okhttp5-version>
         <squareup-okio-version>1.17.5</squareup-okio-version>
-        <sshd-version>2.17.1</sshd-version>
+        <sshd-version>2.20.0</sshd-version>
         <stompjms-version>1.19</stompjms-version>
         <stripe-java-version>31.3.0</stripe-java-version>
         <stumbleupon-async-version>1.4.1</stumbleupon-async-version>
@@ -548,7 +535,7 @@
         <vavr-version>1.0.0</vavr-version>
         <velocity-tools-version>3.1</velocity-tools-version>
         <velocity-version>2.4.1</velocity-version>
-        <vertx-version>4.5.26</vertx-version>
+        <vertx-version>4.5.35</vertx-version>
         <vysper-version>0.7</vysper-version>
         <weaviate-client-version>5.5.0</weaviate-client-version>
         <web3j-version>5.0.0</web3j-version>
@@ -609,6 +596,7 @@
         <aries-blueprint-cm-version>1.3.2</aries-blueprint-cm-version>
         <aries-proxy-version>1.1.14</aries-proxy-version>
         <aries-util-version>1.1.3</aries-util-version>
+        <async-http-client-version>3.0.3</async-http-client-version>
         <azure-core-version>1.54.1</azure-core-version>
         <azure-identity-version>1.15.0</azure-identity-version>
         <azure-json-version>1.3.0</azure-json-version>
@@ -621,6 +609,9 @@
         <consul-kotlin-version>1.8.21</consul-kotlin-version>
         <consul-okhttp3-version>4.12.0</consul-okhttp3-version>
         <consul-okio-version>3.6.0</consul-okio-version>
+        <docling-core-version>0.4.4</docling-core-version>
+        <docling-serve-api-version>0.4.4</docling-serve-api-version>
+        <docling-serve-client-version>0.4.4</docling-serve-client-version>
         <felix-configadmin-version>1.9.26</felix-configadmin-version>
         <felix-connect-version>0.2.0</felix-connect-version>
         <felix-fileinstall-version>3.7.4</felix-fileinstall-version>
@@ -638,8 +629,18 @@
         <jakarta-ws-rs-api-version>3.1.0</jakarta-ws-rs-api-version>
         <jakarta-xml-bind3-api-version>3.0.1</jakarta-xml-bind3-api-version>
         <jakarta-soap-implementation-version>3.0.4</jakarta-soap-implementation-version>
+        <jspecify-version>1.0.0</jspecify-version>
         <jvnet-mimepull-version>1.10.0</jvnet-mimepull-version>
         <jvnet-staxex-version>2.1.0</jvnet-staxex-version>
+        <langchain4j-community-dashscope-version>1.11.0-beta19</langchain4j-community-dashscope-version>
+        <langchain4j-hugging-face-version>1.11.0-beta19</langchain4j-hugging-face-version>
+        <microprofile-fault-tolerance-version>4.1.2</microprofile-fault-tolerance-version>
+        <neo4j-bolt-version>6.0.2</neo4j-bolt-version>
+        <nimbusds-content-type-version>2.3</nimbusds-content-type-version>
+        <nimbusds-lang-tag-version>1.7</nimbusds-lang-tag-version>
+        <nimbusds-oauth2-oidc-sdk-version>11.23</nimbusds-oauth2-oidc-sdk-version>
+        <reactor-netty-incubator-quic-version>0.1.20</reactor-netty-incubator-quic-version>
+        <snakeyaml-engine-kubernetes-version>2.10</snakeyaml-engine-kubernetes-version>
         <sun-fastinfoset-version>2.1.1</sun-fastinfoset-version>
         <javax-servlet3-api-version>3.1.0</javax-servlet3-api-version>
         <jaxb3-core-version>3.0.2</jaxb3-core-version>
