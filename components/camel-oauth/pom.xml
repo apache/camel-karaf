@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.camel.karaf</groupId>
         <artifactId>camel-karaf-components</artifactId>
-        <version>4.22.1-SNAPSHOT</version>
+        <version>4.22.3-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -36,7 +36,15 @@
         <camel.osgi.export>
             org.apache.camel*;version=${camel-version}
         </camel.osgi.export>
+        <!-- camel-oauth reads the request headers of the servlet based and netty-http consumers only when the
+             message comes from one of them, so these packages are needed only when such a consumer is installed -->
+        <camel-osgi-camel-import>
+            org.apache.camel.component.netty.http;${camel-osgi-import-camel-version};resolution:=optional,
+            org.apache.camel.http.common;${camel-osgi-import-camel-version};resolution:=optional,
+            org.apache.camel.*;${camel-osgi-import-camel-version},
+        </camel-osgi-camel-import>
         <camel.osgi.import>
+            jakarta.servlet*;resolution:=optional,
             *
         </camel.osgi.import>
     </properties>
