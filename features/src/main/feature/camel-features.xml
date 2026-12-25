@@ -2322,6 +2322,7 @@
         <bundle dependency='true'>wrap:mvn:org.apache.directory.api/api-ldap-model/${auto-detect-version}$overwrite=merge&amp;Import-Package=com.github.ben-manes.caffeine*;version="[2,4)",*</bundle>
         <bundle dependency='true'>mvn:org.apache.directory.api/api-ldap-schema-data/${auto-detect-version}</bundle>
         <bundle dependency='true'>mvn:org.apache.directory.api/api-util/${auto-detect-version}</bundle>
+        <bundle dependency='true'>mvn:org.apache.commons/commons-text/${commons-text-version}</bundle>
         <bundle dependency='true'>mvn:org.apache.directory.server/apacheds-core-api/${apacheds-version}</bundle>
         <bundle dependency='true'>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.antlr/${auto-detect-version}</bundle>
         <bundle dependency='true'>mvn:org.apache.commons/commons-collections4/${commons-collections4-version}</bundle>

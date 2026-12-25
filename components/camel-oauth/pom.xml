@@ -24,7 +24,7 @@
     <parent>
         <groupId>org.apache.camel.karaf</groupId>
         <artifactId>camel-karaf-components</artifactId>
-        <version>4.18.5-SNAPSHOT</version>
+        <version>4.18.6-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -36,7 +36,15 @@
         <camel.osgi.export>
             org.apache.camel*;version=${camel-version}
         </camel.osgi.export>
+        <!-- Netty HTTP and Servlet support are optional: only used when the message comes from those consumers -->
+        <camel-osgi-camel-import>
+            org.apache.camel.component.netty.http;${camel-osgi-import-camel-version};resolution:=optional,
+            org.apache.camel.http.common;${camel-osgi-import-camel-version};resolution:=optional,
+            org.apache.camel.*;${camel-osgi-import-camel-version},
+        </camel-osgi-camel-import>
         <camel.osgi.import>
+            io.netty.handler.codec.http;resolution:=optional,
+            jakarta.servlet.http;resolution:=optional,
             *
         </camel.osgi.import>
     </properties>
