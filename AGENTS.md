@@ -31,8 +31,8 @@ running Camel contexts and routes.
 
 - Version: 4.18.2-SNAPSHOT
 - Bundles Apache Camel: 4.18.1
-- Built against Apache Karaf: 4.4.8 (minimum Karaf 4.4.6)
-- Java: 17+
+- Built against Apache Karaf: 4.5.1 (minimum Karaf 4.5.1; Karaf 4.4.x is supported by the `camel-karaf-4.18.x` branch)
+- Java: 21+
 - Build: Maven
 
 It is a sub-project of Apache Camel, under the same PMC and the same security
