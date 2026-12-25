@@ -96,6 +96,16 @@ public class CamelCxfITest extends AbstractCamelSingleFeatureRouteITest {
     }
 
     @Test
+    public void testCxfServletNotRegistered() throws Exception {
+        // serving the endpoints with a relative address on /cxf is opt in, through the camel-cxf-whiteboard
+        // feature: installing a whiteboard for another purpose must not expose them
+        assertNull("The camel-cxf feature must not install camel-cxf-transport-whiteboard",
+                findBundleByName("camel-cxf-transport-whiteboard"));
+        assertNull("The camel-cxf feature must not register the CXF servlet",
+                bundleContext.getAllServiceReferences("jakarta.servlet.Servlet", null));
+    }
+
+    @Test
     public void testWoodstoxInstalled() {
         // xml-specs-api only offers woodstox as a dependency bundle, but CXF can't create a secure
         // XMLInputFactory without it, so the camel-cxf feature must still end up with woodstox installed.

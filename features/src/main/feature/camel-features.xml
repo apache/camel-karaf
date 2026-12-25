@@ -1145,6 +1145,12 @@
         <feature version='${camel-osgi-version-range}'>camel-spring</feature>
         <bundle>mvn:org.apache.camel.karaf/camel-cxf-spring-all/${project.version}</bundle>
     </feature>
+    <feature name='camel-cxf-whiteboard' version='${project.version}' start-level='50'>
+        <!-- the CXF servlet is a jakarta.servlet.Servlet: Pax Web 8 (Karaf 4.4) would silently ignore it -->
+        <feature version="[11,12)">http-whiteboard</feature>
+        <feature version='${camel-osgi-version-range}'>camel-cxf</feature>
+        <bundle>mvn:org.apache.camel.karaf/camel-cxf-transport-whiteboard/${project.version}</bundle>
+    </feature>
     <feature name='camel-cyberark-vault' version='${project.version}' start-level='50'>
         <feature version='${camel-osgi-version-range}'>camel-core</feature>
         <feature version='${camel-osgi-jackson2-version}'>jackson</feature>

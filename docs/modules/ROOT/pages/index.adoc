@@ -50,9 +50,9 @@ And so on, for example if you use the sql, and http components:
 karaf@root> feature:install camel-sql camel-http
 ----
 
-[NOTE]
-====
-The `camel-cxf` feature no longer installs `http-whiteboard`. If other bundles
+=== CXF consumers
+
+The `camel-cxf` feature doesn't install `http-whiteboard`. If other bundles
 relied on it to get the OSGi HTTP service, install `http-whiteboard` explicitly:
 
 [source,sh]
@@ -60,9 +60,33 @@ relied on it to get the OSGi HTTP service, install `http-whiteboard` explicitly:
 karaf@root> feature:install http-whiteboard
 ----
 
-CXF consumers need an HTTP transport, for example the one provided by the
-`camel-cxf-jetty` feature.
-====
+CXF consumers need an HTTP transport, which depends on the endpoint address:
+
+* An endpoint with an absolute address (e.g. `cxf://http://0.0.0.0:9000/hello`)
+needs an HTTP server, for example the one provided by the `camel-cxf-jetty`
+feature.
+* An endpoint with a relative address (e.g. `cxf:///hello`) is served by the CXF
+servlet, on the Karaf HTTP service. Install the `camel-cxf-whiteboard` feature
+to register it:
++
+[source,sh]
+----
+karaf@root> feature:install camel-cxf-whiteboard
+----
++
+The endpoint is then available on `\http://localhost:8181/cxf/hello`.
+Without this feature, the endpoint starts but nothing serves it, even when
+`http-whiteboard` is installed for another purpose.
+
+The CXF servlet is configured with the `org.apache.cxf.osgi` PID, for example
+in `etc/org.apache.cxf.osgi.cfg`:
+
+* `org.apache.cxf.servlet.context`: the path of the servlet, `/cxf` by
+default.
+* `org.apache.cxf.servlet.hide-service-list-page`: `true` by default. Set it to
+`false` to get the page listing the CXF endpoints, and
+`org.apache.cxf.servlet.service-list-page-authenticate` to `true` to require
+authentication with the `karaf` realm to see it.
 
 == Camel Karaf commands
 

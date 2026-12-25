@@ -39,6 +39,7 @@
         <module>camel-cxf-blueprint</module>
         <module>camel-cxf-transport-blueprint</module>
         <module>camel-cxf-transport-jetty</module>
+        <module>camel-cxf-transport-whiteboard</module>
     </modules>
 
 </project>

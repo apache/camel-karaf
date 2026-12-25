@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package org.apache.camel.component.cxf.transport.http.osgi;
+package org.apache.camel.component.cxf.transport.whiteboard.osgi;
 
 import java.util.Dictionary;
 import java.util.Hashtable;
