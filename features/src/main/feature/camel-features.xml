@@ -179,8 +179,8 @@
         <feature version="${camel-osgi-jakarta-bind-version}" start-level="10">jakarta-xml-bind</feature>
         <feature version="${camel-osgi-jakarta-bind-version}" start-level="10">jaxb-runtime</feature>
         <feature version="${camel-osgi-jakarta-activation-runtime-version}" start-level="10">activation-runtime</feature>
-        <bundle>mvn:org.codehaus.woodstox/stax2-api/${auto-detect-version}</bundle>
-        <bundle>mvn:com.fasterxml.woodstox/woodstox-core/${woodstox-core-version}</bundle>
+        <bundle dependency="true">mvn:org.codehaus.woodstox/stax2-api/${auto-detect-version}</bundle>
+        <bundle dependency="true">mvn:com.fasterxml.woodstox/woodstox-core/${woodstox-core-version}</bundle>
     </feature>
 
     <feature name="awssdk" version="${aws-java-sdk2-version}" start-level="50">
