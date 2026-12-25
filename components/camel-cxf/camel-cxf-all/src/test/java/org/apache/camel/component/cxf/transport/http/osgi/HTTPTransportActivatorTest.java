@@ -18,15 +18,21 @@
 package org.apache.camel.component.cxf.transport.http.osgi;
 
 import jakarta.servlet.Servlet;
+import org.apache.cxf.Bus;
+import org.apache.cxf.bus.extension.ExtensionManagerBus;
+import org.apache.cxf.transport.DestinationFactoryManager;
 import org.apache.cxf.transport.http.DestinationRegistry;
 import org.apache.cxf.transport.http.HTTPTransportFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.cm.ManagedService;
 
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -52,6 +58,37 @@ public class HTTPTransportActivatorTest {
         // serving the registry is opt in, through the camel-cxf-whiteboard feature
         verify(bundleContext, never()).registerService(eq(Servlet.class), any(Servlet.class), any());
         verify(bundleContext, never()).registerService(eq(ManagedService.class), any(ManagedService.class), any());
+    }
+
+    @Test
+    public void testBusesUseThePublishedTransportFactory() throws Exception {
+        HTTPTransportActivator activator = new HTTPTransportActivator();
+        activator.start(bundleContext);
+        ArgumentCaptor<Object> transportFactory = ArgumentCaptor.forClass(Object.class);
+        verify(bundleContext).registerService(eq(HTTPTransportFactory.class.getName()), transportFactory.capture(),
+                isNull());
+        Bus bus = new ExtensionManagerBus();
+        try {
+            // the endpoints with a relative address must be added to the published DestinationRegistry, the one
+            // the CXF servlet of camel-cxf-transport-whiteboard serves, not to a registry of the bus
+            assertSame(transportFactory.getValue(), httpDestinationFactory(bus));
+        } finally {
+            bus.shutdown(true);
+            activator.stop(bundleContext);
+        }
+
+        // once stopped (e.g. camel-cxf-all refreshed), the extension is gone
+        Bus other = new ExtensionManagerBus();
+        try {
+            assertNotSame(transportFactory.getValue(), httpDestinationFactory(other));
+        } finally {
+            other.shutdown(true);
+        }
+    }
+
+    private static Object httpDestinationFactory(Bus bus) throws Exception {
+        return bus.getExtension(DestinationFactoryManager.class)
+                .getDestinationFactory("http://cxf.apache.org/transports/http");
     }
 
     @Test

@@ -17,6 +17,10 @@
 
 package org.apache.camel.component.cxf.transport.http.osgi;
 
+import java.util.List;
+
+import org.apache.cxf.bus.extension.Extension;
+import org.apache.cxf.bus.extension.ExtensionRegistry;
 import org.apache.cxf.common.util.CollectionUtils;
 import org.apache.cxf.common.util.PropertyUtils;
 import org.apache.cxf.transport.http.DestinationRegistry;
@@ -31,6 +35,8 @@ import org.osgi.service.cm.ManagedServiceFactory;
 
 public class HTTPTransportActivator implements BundleActivator {
     private static final String DISABLE_DEFAULT_HTTP_TRANSPORT = "org.apache.cxf.osgi.http.transport.disable";
+
+    private List<Extension> extensions;
 
     @Override
     public void start(final BundleContext context) throws Exception {
@@ -55,6 +61,30 @@ public class HTTPTransportActivator implements BundleActivator {
         // purpose doesn't expose them
         context.registerService(DestinationRegistry.class.getName(), destinationRegistry, null);
         context.registerService(HTTPTransportFactory.class.getName(), transportFactory, null);
+
+        // Upstream, the CXF HTTP transport is a bundle of its own, and CXFExtensionBundleListener makes every bus use
+        // the HTTPTransportFactory it registers as a service. camel-cxf-all embeds it, and the listener skips its own
+        // bundle: register the extension here, or each bus creates its own HTTPTransportFactory and registry, and
+        // the endpoints with a relative address never reach the registry published above
+        extensions = List.of(createTransportFactoryExtension(transportFactory));
+        ExtensionRegistry.addExtensions(extensions);
+    }
+
+    private static Extension createTransportFactoryExtension(final HTTPTransportFactory transportFactory) {
+        Extension extension = new Extension(HTTPTransportFactory.class) {
+
+            @Override
+            public Object getLoadedObject() {
+                return transportFactory;
+            }
+
+            @Override
+            public Extension cloneNoObject() {
+                return this;
+            }
+        };
+        extension.setDeferred(true);
+        return extension;
     }
 
     private <T> ServiceRegistration<T> registerService(BundleContext context, Class<T> serviceInterface,
@@ -66,5 +96,9 @@ public class HTTPTransportActivator implements BundleActivator {
     @Override
     public void stop(BundleContext context) throws Exception {
         // the services are unregistered with the bundle
+        if (extensions != null) {
+            ExtensionRegistry.removeExtensions(extensions);
+            extensions = null;
+        }
     }
 }
