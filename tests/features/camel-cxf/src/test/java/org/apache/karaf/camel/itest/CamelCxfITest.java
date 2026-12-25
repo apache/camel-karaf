@@ -41,6 +41,8 @@ import org.ops4j.pax.exam.CoreOptions;
 import org.ops4j.pax.exam.Option;
 import org.ops4j.pax.exam.spi.reactors.ExamReactorStrategy;
 import org.ops4j.pax.exam.spi.reactors.PerClass;
+import org.osgi.framework.Bundle;
+import org.osgi.framework.startlevel.BundleStartLevel;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -58,6 +60,8 @@ public class CamelCxfITest extends AbstractCamelSingleFeatureRouteITest {
             + "<soap:Body><ns1:echo xmlns:ns1=\"http://jaxws.test.camel.karaf.apache.org/\">"
             + "<arg0 xmlns=\"http://jaxws.test.camel.karaf.apache.org/\">Hello World!</arg0></ns1:echo></soap:Body></soap:Envelope>";
     private static final String TEST_MESSAGE = "Hello World!";
+    private static final String WOODSTOX_CORE = "com.fasterxml.woodstox.woodstox-core";
+    private static final String STAX2_API = "stax2-api";
 
     private JAXBContext jaxb;
     private final HttpClient client = HttpClient.newHttpClient();
@@ -89,6 +93,20 @@ public class CamelCxfITest extends AbstractCamelSingleFeatureRouteITest {
     public void testHttpWhiteboardNotInstalled() {
         assertNull("The camel-cxf feature must not install the Pax Web whiteboard extender",
                 findBundleByName("org.ops4j.pax.web.pax-web-extender-whiteboard"));
+    }
+
+    @Test
+    public void testWoodstoxInstalled() {
+        // xml-specs-api only offers woodstox as a dependency bundle, but CXF can't create a secure
+        // XMLInputFactory without it, so the camel-cxf feature must still end up with woodstox installed.
+        // The bundles are checked directly: bundle:list doesn't show the test session bundles below start level 50
+        for (String name : List.of(WOODSTOX_CORE, STAX2_API)) {
+            Bundle bundle = findBundleByName(name);
+            assertNotNull("Bundle %s should be installed".formatted(name), bundle);
+            assertEquals("Bundle %s should be active".formatted(name), Bundle.ACTIVE, bundle.getState());
+            assertEquals("Bundle %s should keep the xml-specs-api start level".formatted(name), 10,
+                    bundle.adapt(BundleStartLevel.class).getStartLevel());
+        }
     }
 
     private String getPortPathRs() {
