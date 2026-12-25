@@ -42,11 +42,13 @@
             org.apache.camel.component.cxf.spring.*;resolution:=optional;${camel-osgi-import-camel-version},
             org.apache.camel*;${camel-osgi-import-camel-version},
         </camel-osgi-camel-import>
+        <!-- woodstox is mandatory: CXF can't create a secure XMLInputFactory without it, and the features only
+             provide it as a dependency bundle, installed when a bundle requires it -->
         <camel.osgi.import>
             com.sun.xml.messaging.saaj.soap;resolution:=optional,
             com.sun.xml.internal.messaging.saaj.soap;resolution:=optional,
-            com.ctc.wstx*;resolution:=optional,
-            org.codehaus.stax2*;resolution:=optional,
+            com.ctc.wstx*,
+            org.codehaus.stax2*,
             org.codehaus.jettison*;resolution:=optional,
             org.dom4j*;resolution:=optional,
             com.sun.msv*;resolution:=optional,
