@@ -87,7 +87,7 @@
 
     <!-- TODO use Karaf/Camel bom -->
     <properties>
-        <javaVersion>17</javaVersion>
+        <javaVersion>21</javaVersion>
         <project.build.outputTimestamp>1790054941</project.build.outputTimestamp>
 
         <camel-version>4.22.3</camel-version>
@@ -626,7 +626,7 @@
         <jaxb3-osgi-version>3.0.2</jaxb3-osgi-version>
         <jetty11-version>11.0.21</jetty11-version>
         <junit4-version>4.13.2</junit4-version>
-        <karaf-version>4.4.8</karaf-version>
+        <karaf-version>4.5.1</karaf-version>
         <!-- io_uring and quic graduated to main Netty in 4.2 -->
         <objenesis-version>3.4</objenesis-version>
         <osgi-cmpn-version>7.0.0</osgi-cmpn-version>
